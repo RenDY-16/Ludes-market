@@ -1,0 +1,6 @@
+@extends('layouts.panel')
+@section('title','Log Aktivitas - Admin')
+@section('content')
+<div class="panel-heading"><div><h1>Audit Log Aktivitas</h1><p>Rekam jejak aktivitas penting pengguna.</p></div><form method="POST" action="{{ route('admin.logs.clear') }}" onsubmit="return confirm('Bersihkan seluruh log aktivitas?')">@csrf @method('DELETE')<button class="btn btn-outline-danger rounded-0" type="submit"><i class="fa-solid fa-trash me-1"></i>Bersihkan log</button></form></div>
+<div class="panel-card"><div class="table-responsive"><table class="table mb-0"><thead><tr><th>#</th><th>Waktu</th><th>Pengguna</th><th>Role</th><th>Aktivitas</th><th>IP</th></tr></thead><tbody>@forelse($logs as $l)<tr><td>{{ $l->id }}</td><td class="small text-muted">{{ optional($l->created_at)->format('d/m/Y H:i:s') }}</td><td>{{ $l->user->nama_lengkap ?? 'Sistem' }}<div class="small text-muted">{{ $l->user->username ?? '-' }}</div></td><td>{{ ucfirst($l->user->role ?? '-') }}</td><td>{{ $l->aktivitas }}</td><td><code>{{ $l->ip_address }}</code></td></tr>@empty<tr><td colspan="6" class="text-center py-5 text-muted">Belum ada log.</td></tr>@endforelse</tbody></table></div></div><div class="mt-3">{{ $logs->links() }}</div>
+@endsection

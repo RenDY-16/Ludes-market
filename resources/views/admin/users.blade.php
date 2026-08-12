@@ -1,0 +1,6 @@
+@extends('layouts.panel')
+@section('title','Manajemen Pengguna - Admin')
+@section('content')
+<div class="panel-heading"><div><h1>Manajemen Pengguna</h1><p>Aktifkan atau nonaktifkan akses akun.</p></div></div>
+<div class="panel-card"><div class="table-responsive"><table class="table mb-0"><thead><tr><th>#</th><th>Nama</th><th>Username</th><th>Email</th><th>Role</th><th>Status</th><th>Terdaftar</th><th>Aksi</th></tr></thead><tbody>@foreach($users as $u)<tr><td>{{ $u->id }}</td><td><strong>{{ $u->nama_lengkap }}</strong></td><td><code>{{ $u->username }}</code></td><td>{{ $u->email ?: '-' }}</td><td><span class="badge text-bg-light rounded-0 border">{{ ucfirst($u->role) }}</span></td><td><span class="badge rounded-0 {{ $u->status==='aktif'?'bg-success':'bg-danger' }}">{{ ucfirst($u->status) }}</span></td><td class="small text-muted">{{ $u->created_at ? date('d/m/Y',strtotime($u->created_at)) : '-' }}</td><td>@if($u->id!==auth()->id())<form method="POST" action="{{ route('admin.users.toggle',$u) }}">@csrf @method('PATCH')<button class="btn btn-sm {{ $u->status==='aktif'?'btn-outline-danger':'btn-outline-success' }} rounded-0">{{ $u->status==='aktif'?'Nonaktifkan':'Aktifkan' }}</button></form>@else<span class="small text-muted">Akun aktif</span>@endif</td></tr>@endforeach</tbody></table></div></div><div class="mt-3">{{ $users->links() }}</div>
+@endsection
